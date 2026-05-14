@@ -1,0 +1,38 @@
+scenario: Walker2d-v2
+agent_conf: 6x1
+agent_obsk: 0 # We use the fully observable setting, so this argument is not useful. But we still keep it.
+aux_value_loss_coef: 0.1
+episode_limit: 1000
+use_fm: False
+use_multi_horizon_fm: False
+use_fm_target_normalization: False
+train_fm: False
+use_fm_critic: False
+use_aux_value_heads: False
+use_horizon_loss_weight: False
+horizon_weight_type: linear
+horizon_weight_min: 0.05
+freeze_fm_for_critic: True
+fm_critic_detach: True
+fm_debug: False
+fm_grad_debug: False
+fm_grad_debug_interval_episodes: 50
+fm_history_len: 5
+fm_horizon: 5
+fm_body_state_dim: ~ # set automatically from scenario when use_fm is True
+fm_supported_envs: ["Ant", "Hopper", "HalfCheetah", "Walker2d", "Humanoid"]
+fm_hidden_dim: 128
+fm_history_embed_dim: 64
+fm_action_embed_dim: 64
+fm_lr: 0.001
+fm_train_epochs: 1
+fm_batch_size: 256
+fm_use_gru: False
+fm_update_interval: 5
+fm_stop_relative_error: 0.05
+fm_resume_relative_error: 0.1
+fm_target_norm_std_floor: 1e-3
+fm_feature_scale: 2.0
+fgs_alpha: 1.0
+fgs_beta: 0.1
+fgs_gamma: 100.0
